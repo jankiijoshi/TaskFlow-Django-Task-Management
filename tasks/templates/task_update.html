@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Update Task</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f7f8fc;
+            color: #20243a;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        input, textarea, select, button {
+            font: inherit;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: white;
+            border-right: 1px solid #eceef5;
+            padding: 30px 18px;
+            position: fixed;
+            inset: 0 auto 0 0;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            padding: 0 12px;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #635bff;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            color: #969bb0;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 25px 12px 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            color: #777d93;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: #f0efff;
+            color: #635bff;
+        }
+
+        .nav-icon {
+            font-size: 18px;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+            padding: 15px;
+            background: #f7f8fc;
+            border-radius: 12px;
+        }
+
+        .sidebar-bottom strong {
+            font-size: 12px;
+        }
+
+        .sidebar-bottom p {
+            font-size: 11px;
+            color: #858ba3;
+            margin-top: 6px;
+            line-height: 1.6;
+        }
+
+        .main {
+            margin-left: 245px;
+            width: calc(100% - 245px);
+            padding: 32px 38px;
+        }
+
+        .breadcrumb {
+            color: #969bb0;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: #858ba3;
+            font-size: 13px;
+            margin-top: 9px;
+            line-height: 1.7;
+        }
+
+        .form-card {
+            max-width: 850px;
+            margin-top: 30px;
+            background: white;
+            border: 1px solid #eceef5;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 24px;
+            border-bottom: 1px solid #eceef5;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: #858ba3;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        .form-body {
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .required {
+            color: #e34d59;
+        }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #e5e7f0;
+            border-radius: 9px;
+            background: #fcfcfe;
+            color: #20243a;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #635bff;
+            background: white;
+            box-shadow: 0 0 0 3px #635bff15;
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .field-help {
+            color: #969bb0;
+            font-size: 11px;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        .form-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #eceef5;
+            background: #fcfcfe;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            border-radius: 9px;
+            border: 1px solid #e5e7f0;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-cancel {
+            color: #777d93;
+            background: white;
+        }
+
+        .btn-primary {
+            background: #635bff;
+            color: white;
+            border-color: #635bff;
+            box-shadow: 0 5px 14px #635bff25;
+        }
+
+        .btn-primary:hover {
+            background: #5047e8;
+        }
+
+        .btn-cancel:hover {
+            background: #f7f8fc;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #969bb0;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 64px;
+                padding: 25px 7px;
+            }
+
+            .logo {
+                font-size: 19px;
+                padding: 0;
+                text-align: center;
+                margin-bottom: 35px;
+            }
+
+            .logo span,
+            .menu-title,
+            .nav-text,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .nav-item {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .main {
+                margin-left: 64px;
+                width: calc(100% - 64px);
+                padding: 22px 13px;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .form-body,
+            .card-header {
+                padding: 18px;
+            }
+
+            .form-footer {
+                padding: 18px;
+                flex-wrap: wrap;
+            }
+
+            .btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">Task<span>Flow</span></div>
+
+        <div class="menu-title">WORKSPACE</div>
+
+        <a href="{% url 'task_list_html' %}" class="nav-item">
+            <span class="nav-icon">▦</span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+        <a href="{% url 'task_list_html' %}" class="nav-item">
+            <span class="nav-icon">☷</span>
+            <span class="nav-text">All Tasks</span>
+        </a>
+
+        <div class="menu-title">TASK MANAGEMENT</div>
+
+        <a href="{% url 'task_list_html' %}?status=PENDING" class="nav-item">
+            <span class="nav-icon">◷</span>
+            <span class="nav-text">Pending Tasks</span>
+        </a>
+
+        <a href="{% url 'task_list_html' %}?status=COMPLETED" class="nav-item">
+            <span class="nav-icon">✓</span>
+            <span class="nav-text">Completed Tasks</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <strong>✦ Stay productive</strong>
+            <p>Small progress every day adds up to big results.</p>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="breadcrumb">
+            Workspace / Tasks / Update Task
+        </div>
+
+        <h1 class="page-title">Update Task</h1>
+
+        <p class="subtitle">
+            Edit your task details and keep your workspace up to date.
+        </p>
+
+        <section class="form-card">
+
+            <div class="card-header">
+                <h2 class="card-title">Task Information</h2>
+                <p class="card-subtitle">
+                    Update the information below and save your changes.
+                </p>
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-body">
+
+                    <div class="form-group">
+                        <label for="title">
+                            Task Title <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            class="form-control"
+                            value="{{ task.title }}"
+                            maxlength="200"
+                            required
+                        >
+
+                        <p class="field-help">
+                            Give your task a clear and meaningful title.
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">
+                            Description <span class="required">*</span>
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            class="form-control"
+                            required
+                        >{{ task.description }}</textarea>
+
+                        <p class="field-help">
+                            Add the relevant details for this task.
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">
+                            Task Status <span class="required">*</span>
+                        </label>
+
+                        <select
+                            id="status"
+                            name="status"
+                            class="form-control"
+                            required
+                        >
+                            <option
+                                value="PENDING"
+                                {% if task.status == "PENDING" %}selected{% endif %}
+                            >
+                                Pending
+                            </option>
+
+                            <option
+                                value="COMPLETED"
+                                {% if task.status == "COMPLETED" %}selected{% endif %}
+                            >
+                                Completed
+                            </option>
+                        </select>
+
+                        <p class="field-help">
+                            Choose the current status of your task.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="form-footer">
+
+                    <a
+                        href="{% url 'task_list_html' %}"
+                        class="btn btn-cancel"
+                    >
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        ✓ Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 TaskFlow · Organize your work, simplify your life.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
